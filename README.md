@@ -33,9 +33,9 @@ Three production quality dashboards (Workbooks) Design and Compliance Reporting 
 
 ### 1. SOC Operations Dashboard
 
-Provides a centralized operational view of the security environment.
+Provides a centralized operational view of the security environment. Daily operations dashboard which visualize Analysts the current threat picture in seconds.
 
-**Metrics Included:**
+**Metrics able to Include:**
 
 - Open incidents
 - Closed incidents
@@ -46,28 +46,40 @@ Provides a centralized operational view of the security environment.
 - Incident trends
 - Analyst workload distribution
 
----
+<img width="1902" height="879" alt="image" src="https://github.com/user-attachments/assets/58d25b9d-cb4a-4c52-b3d7-bed88a17c6a8" />
 
-### 2. Threat Monitoring Dashboard
+Add Time Range Parameter
 
-Tracks security threats and suspicious activities across the environment.
+<img width="1882" height="881" alt="image" src="https://github.com/user-attachments/assets/e845ae9e-479a-489a-9cc6-8c21fdd25bc2" />
 
-**Visualizations:**
+<img width="1913" height="886" alt="image" src="https://github.com/user-attachments/assets/73133ff0-4f11-4247-9325-b7df83357013" />
 
-- Failed authentication attempts
-- Brute-force attack indicators
-- Impossible travel detections
-- Privilege escalation events
-- Suspicious PowerShell execution
-- Geolocation analysis
-- Threat intelligence matches
+
+<img width="1915" height="881" alt="image" src="https://github.com/user-attachments/assets/b1900867-8037-4a38-a444-96ac5bbc506c" />
+
+
 
 ---
+
+### 2. Management Summery Workbook
+
+Provides a high-level overview of Organization's security performance, operational effectiveness and compliance posture to make decisions and actionable business insights.
+
+**Metrics Included:**
+
+- Security Overview
+- SOC Performance
+- Threat Activity
+- Compliance Status
+- Mean Time to Respond (MTTR)
+- Top attack sources
+- Incident trends
+- Analyst workload distribution
+
+---
+
 
 ### 3. ISO 27001 Compliance Dashboard
 
-Maps security monitoring activities to ISO 27001 controls.
 
-**Examples:**
-
-| ISO 27001 Control | Workbook Use
+Structured, time-stamped and traceable evidence to ensure security controls are working  and ready for the auditors review.
