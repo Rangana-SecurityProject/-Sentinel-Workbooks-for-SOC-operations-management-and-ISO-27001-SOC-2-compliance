@@ -1,5 +1,5 @@
 
-# Microsoft Sentinel Workbooks for SOC Operations Management and ISO 27001 / SOC 2 Compliance
+# Microsoft Sentinel Workbooks for SOC Operations, Management Review and ISO 27001 / SOC 2 Compliance
 
 ## Project Overview
 Three production quality dashboards (Workbooks) Design and Compliance Reporting  inside Microsoft Sentinel, a SoC Operations dashboard for Analysts, a Management Summary Workbook for Leadership, and a Compliance Audit Workbook aligned to ISO 27001 and SOC2 for Auditors.
