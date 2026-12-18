@@ -76,6 +76,27 @@ Provides a high-level overview of Organization's security performance, operation
 - Incident trends
 - Analyst workload distribution
 
+
+<img width="1898" height="885" alt="image" src="https://github.com/user-attachments/assets/ca047bc4-f615-4cb4-94ab-2d28f874a52c" />
+
+**Sample KQL Queries**
+
+Total Incidents
+---
+-SecurityIncident
+-| where TimeGenerated {TimeRange}
+-| summarize arg_max(TimeGenerated, *) by IncidentNumber
+-| summarize TotalIncidents = count()
+
+
+Incident trends
+---
+SecurityIncident
+| where TimeGenerated {TimeRange}
+| summarize Count = dcount(IncidentNumber) by bin(TimeGenerated, 7d), Severity
+| project TimeGenerated, Severity, Count
+
+
 ---
 
 
