@@ -79,10 +79,9 @@ Provides a high-level overview of Organization's security performance, operation
 
 <img width="1898" height="885" alt="image" src="https://github.com/user-attachments/assets/ca047bc4-f615-4cb4-94ab-2d28f874a52c" />
 
-**Sample KQL Queries**
+###Sample KQL Queries###
 
-Total Incidents
----
+<h3>Total Incidents</h3>
 SecurityIncident
 
 | where TimeGenerated {TimeRange}
@@ -93,11 +92,14 @@ SecurityIncident
 
 
 
-Incident trends
----
+<h3>Incident trends<h3></h3>
+
 SecurityIncident
+
 | where TimeGenerated {TimeRange}
+
 | summarize Count = dcount(IncidentNumber) by bin(TimeGenerated, 7d), Severity
+
 | project TimeGenerated, Severity, Count
 
 
