@@ -83,10 +83,14 @@ Provides a high-level overview of Organization's security performance, operation
 
 Total Incidents
 ---
--SecurityIncident
--| where TimeGenerated {TimeRange}
--| summarize arg_max(TimeGenerated, *) by IncidentNumber
--| summarize TotalIncidents = count()
+SecurityIncident
+
+| where TimeGenerated {TimeRange}
+
+| summarize arg_max(TimeGenerated, *) by IncidentNumber
+
+| summarize TotalIncidents = count()
+
 
 
 Incident trends
