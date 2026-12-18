@@ -35,16 +35,14 @@ Three production quality dashboards (Workbooks) Design and Compliance Reporting 
 
 Provides a centralized operational view of the security environment. Daily operations dashboard which visualize Analysts the current threat picture in seconds.
 
-**Metrics able to Include:**
+**Metrics should include:**
 
 - Open incidents
-- Closed incidents
-- Incident severity distribution
+- New incidents
+- Incidents by MITRE ATT&AC tackticks
 - Mean Time to Detect (MTTD)
 - Mean Time to Respond (MTTR)
-- Top attack sources
-- Incident trends
-- Analyst workload distribution
+- Data Connector Health
 
 <img width="1902" height="879" alt="image" src="https://github.com/user-attachments/assets/58d25b9d-cb4a-4c52-b3d7-bed88a17c6a8" />
 
@@ -58,6 +56,54 @@ Add Time Range Parameter
 <img width="1915" height="881" alt="image" src="https://github.com/user-attachments/assets/b1900867-8037-4a38-a444-96ac5bbc506c" />
 
 
+<h3>Sample KQL Queries</h3>
+
+<h4>Open Incidents</h4>
+
+SecurityIncident
+
+| summarize arg_max(TimeGenerated, *) by IncidentNumber
+
+| where Status in ("New", "Active")
+
+| summarize OpenIncidents = count()
+
+
+
+<h4>New Incidents</h4>
+
+SecurityIncident
+
+| summarize arg_max(TimeGenerated, *) by IncidentNumber
+
+| where CreatedTime {TimeRange}
+
+| summarize NewIncidents = count()
+
+
+<h4>Average MTTR</h4>
+
+SecurityIncident
+
+| summarize arg_max(TimeGenerated, *) by IncidentNumber
+
+| where Status == "Closed" and ClosedTime {TimeRange}
+
+| summarize AvgMTTRMinutes = round(avg(datetime_diff('minute', ClosedTime, CreatedTime)), 1)
+
+
+<h4>Incidents Severity Distribution</h4>
+
+SecurityIncident
+
+| where TimeGenerated {TimeRange}
+
+| summarize arg_max(TimeGenerated, *) by IncidentNumber
+
+| summarize Count = count() by bin(CreatedTime, 1h), Severity
+
+
+
 
 ---
 
@@ -65,11 +111,10 @@ Add Time Range Parameter
 
 Provides a high-level overview of Organization's security performance, operational effectiveness and compliance posture to make decisions and actionable business insights.
 
-**Metrics Included:**
+**Metrics Should Include:**
 
-- Security Overview
-- SOC Performance
-- Threat Activity
+- Total Incidents
+- Weekly Trends
 - Compliance Status
 - Mean Time to Respond (MTTR)
 - Top attack sources
@@ -79,9 +124,10 @@ Provides a high-level overview of Organization's security performance, operation
 
 <img width="1898" height="885" alt="image" src="https://github.com/user-attachments/assets/ca047bc4-f615-4cb4-94ab-2d28f874a52c" />
 
-###Sample KQL Queries###
 
-<h3>Total Incidents</h3>
+<h3>Sample KQL Queries</h3>
+
+<h4>Total Incidents</h4>
 SecurityIncident
 
 | where TimeGenerated {TimeRange}
@@ -92,7 +138,7 @@ SecurityIncident
 
 
 
-<h3>Incident trends<h3></h3>
+<h4>Incident trends</h4>
 
 SecurityIncident
 
@@ -106,7 +152,32 @@ SecurityIncident
 ---
 
 
-### 3. ISO 27001 Compliance Dashboard
+### 3. Compliance Audit Dashboard
+
+**Metrics Should Include:**
+
+- Total Sign-ins 
+- UEBA Anomalies 
+- Incident Response Summary 
+- Records Retained
+- Active threat indicators
+- Role assignment changes
+- Privileged user sign-ins
 
 
-Structured, time-stamped and traceable evidence to ensure security controls are working  and ready for the auditors review.
+
+
+
+
+
+  Total Sign-ins 
+  UEBA Anomalies 
+  Incident Response Summary 
+  Records Retained
+  Active threat indicators
+  Role assignment changes
+  Privileged user sign-ins
+
+
+
+
